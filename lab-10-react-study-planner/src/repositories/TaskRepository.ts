@@ -44,7 +44,7 @@ export interface TaskRepository {
 }
 
 export const taskRepository: TaskRepository = {
-  async getAll({ limit = 10, skip = 0, signal } = {}): Promise<TaskPage> {
+  async getAll({ limit = 50, skip = 0, signal } = {}): Promise<TaskPage> {
     const params = new URLSearchParams({
       limit: String(limit),
       skip: String(skip),
