@@ -1,0 +1,108 @@
+@use '../styles/variables' as *;
+
+.login-page {
+  width: min(100%, 28rem);
+  margin: 0 auto;
+  padding: 1.5rem;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  background: $color-surface;
+  box-shadow: $shadow;
+
+  &__title {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+
+  &__subtitle {
+    margin: 0.4rem 0 1.25rem;
+    color: $color-muted;
+    font-size: 0.875rem;
+  }
+
+  &__hint {
+    margin: 0 0 1rem;
+    padding: 0.75rem;
+    border: 1px solid #bfdbfe;
+    border-radius: 0.5rem;
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 0.8rem;
+  }
+
+  &__error {
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    border: 1px solid #fecdd3;
+    border-radius: 0.5rem;
+    background: #fff1f2;
+    color: #be123c;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  &__label {
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  &__input {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    outline: none;
+    background: white;
+    color: $color-text;
+    font-size: 0.9rem;
+
+    &:focus {
+      border-color: $color-primary;
+      box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
+    }
+
+    &--invalid {
+      border-color: $color-danger;
+    }
+  }
+
+  &__field-error {
+    margin: 0;
+    color: #be123c;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  &__submit {
+    padding: 0.7rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: $color-primary;
+    color: white;
+    font-weight: 700;
+
+    &:hover:not(:disabled) {
+      background: $color-primary-dark;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}

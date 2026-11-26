@@ -1,0 +1,42 @@
+@use '../styles/variables' as *;
+
+.not-found {
+  padding: 2.5rem 1.5rem;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  background: $color-surface;
+  box-shadow: $shadow;
+  text-align: center;
+
+  &__code {
+    margin: 0;
+    color: $color-primary;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  &__title {
+    margin: 0.75rem 0 0.5rem;
+    font-size: 1.35rem;
+  }
+
+  &__text {
+    margin: 0 0 1.5rem;
+    color: $color-muted;
+    font-size: 0.9rem;
+  }
+
+  &__link {
+    display: inline-block;
+    padding: 0.65rem 1.25rem;
+    border-radius: 0.5rem;
+    background: $color-primary;
+    color: white;
+    font-weight: 700;
+
+    &:hover {
+      background: $color-primary-dark;
+    }
+  }
+}
