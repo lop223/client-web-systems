@@ -1,0 +1,39 @@
+@use '../styles/variables' as *;
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  background: $color-surface;
+  box-shadow: $shadow;
+
+  &__item {
+    padding: 1rem;
+    text-align: center;
+
+    &:not(:last-child) {
+      border-right: 1px solid #f1f5f9;
+    }
+  }
+
+  &__value {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+
+    &--success {
+      color: $color-success;
+    }
+
+    &--warning {
+      color: #d97706;
+    }
+  }
+
+  &__label {
+    color: $color-muted;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+}

@@ -1,0 +1,29 @@
+@use '../styles/variables' as *;
+
+.header {
+  text-align: center;
+
+  &__badge {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    color: $color-primary-dark;
+    background: #dbeafe;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 0.5rem 0 0;
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    line-height: 1.1;
+  }
+
+  &__subtitle {
+    margin: 0.5rem 0 0;
+    color: $color-muted;
+    font-size: 0.9rem;
+  }
+}

@@ -23,6 +23,7 @@ export interface TaskContextValue {
   updateTask: (id: number, task: TaskUpdate) => Promise<Task | null>;
   deleteTask: (id: number) => Promise<boolean>;
   toggleTask: (id: number) => Promise<Task | null>;
+  clearError: () => void;
 }
 
 export const TaskContext = createContext<TaskContextValue | null>(null);
