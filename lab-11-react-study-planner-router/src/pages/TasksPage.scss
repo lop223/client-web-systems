@@ -1,0 +1,96 @@
+@use '../styles/variables' as *;
+
+.tasks-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__heading {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  &__add-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 1.05rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: $color-primary;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: $shadow;
+
+    &:hover {
+      background: $color-primary-dark;
+    }
+  }
+
+  &__add-icon {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  &__feedback {
+    padding: 0.9rem 1rem;
+    border-radius: $radius;
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    &--success {
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+    }
+
+    &--error {
+      color: #be123c;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+    }
+  }
+
+  &__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.25rem;
+  }
+
+  &__page-status {
+    color: $color-muted;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  &__page-button {
+    min-width: 7rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    background: white;
+    color: $color-text;
+    font-weight: 700;
+
+    &:hover:not(:disabled) {
+      border-color: $color-primary;
+      color: $color-primary;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+}

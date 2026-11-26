@@ -1,0 +1,141 @@
+@use '../styles/variables' as *;
+
+.task-details-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__back {
+    align-self: flex-start;
+    color: $color-primary;
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__feedback {
+    padding: 0.9rem 1rem;
+    border-radius: $radius;
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    &--success {
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+    }
+
+    &--error {
+      color: #be123c;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+    }
+  }
+
+  &__card {
+    padding: 1.5rem;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+    background: $color-surface;
+    box-shadow: $shadow;
+  }
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  &__label {
+    margin: 0;
+    color: $color-primary;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 0.3rem 0 0;
+    font-size: 1.4rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__button {
+    padding: 0.55rem 0.95rem;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    &--edit {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: $color-primary-dark;
+
+      &:hover {
+        background: #dbeafe;
+      }
+    }
+
+    &--toggle {
+      border: 1px solid #a7f3d0;
+      background: #ecfdf5;
+      color: #047857;
+
+      &:hover {
+        background: #d1fae5;
+      }
+    }
+
+    &--delete {
+      border: 1px solid #fecdd3;
+      background: #fff1f2;
+      color: #be123c;
+
+      &:hover {
+        background: #ffe4e6;
+      }
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0 0;
+  }
+
+  &__item {
+    margin: 0;
+
+    &--full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__term {
+    color: $color-muted;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  &__value {
+    margin: 0.3rem 0 0;
+    color: $color-text;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+}

@@ -1,4 +1,4 @@
-export type Priority = 'low' | 'medium' | 'high';
+export type Priority = 'low' | 'medium' | 'high' | 'all';
 
 export type TaskFilter = 'all' | 'completed' | 'active';
 
