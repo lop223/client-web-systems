@@ -1,14 +1,16 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { httpClient } from '../api/httpClient';
+import { clearAuthSession, saveAuthSession } from '../auth/authStorage';
 import { taskRepository } from '../repositories/TaskRepository';
 import type { ApiTodo, TodosResponse } from '../types/api';
 
 describe('taskRepository', () => {
   afterEach(() => {
+    clearAuthSession();
     vi.restoreAllMocks();
   });
 
-  it('завантажує сторінку завдань і перетворює API-моделі на Task', async () => {
+  it('завантажує сторінку завдань і перетворює API-моделі на Task з client metadata', async () => {
     const response: TodosResponse = {
       todos: [{ id: 7, todo: 'Read React docs', completed: false, userId: 1 }],
       total: 25,
@@ -27,6 +29,8 @@ describe('taskRepository', () => {
           completed: false,
           priority: 'medium',
           category: 'General',
+          createdBy: 'User #1',
+          createdAt: '2026-01-01T00:00:00.000Z',
         },
       ],
       total: 25,
@@ -39,7 +43,18 @@ describe('taskRepository', () => {
     });
   });
 
-  it('передає дані для створення та зберігає client-only поля в результаті', async () => {
+  it('передає дані для створення з requiresAuth і зберігає client-only поля', async () => {
+    saveAuthSession({
+      accessToken: 'jwt-token',
+      user: {
+        id: 1,
+        username: 'emilys',
+        email: 'emily@example.com',
+        firstName: 'Emily',
+        lastName: 'Johnson',
+      },
+    });
+
     const response: ApiTodo = {
       id: 101,
       todo: 'Build planner',
@@ -49,30 +64,32 @@ describe('taskRepository', () => {
 
     const postSpy = vi.spyOn(httpClient, 'post').mockResolvedValue(response as never);
 
-    await expect(
-      taskRepository.create({
-        title: 'Build planner',
-        description: 'Finish the app',
-        priority: 'high',
-        category: 'React',
-      })
-    ).resolves.toEqual({
+    const created = await taskRepository.create({
+      title: 'Build planner',
+      description: 'Finish the app',
+      priority: 'high',
+      category: 'React',
+    });
+
+    expect(created).toEqual({
       id: 101,
       title: 'Build planner',
       description: 'Finish the app',
       completed: false,
       priority: 'high',
       category: 'React',
+      createdBy: 'emilys',
+      createdAt: expect.any(String),
     });
 
     expect(postSpy).toHaveBeenCalledWith(
       '/todos/add',
       { todo: 'Build planner', completed: false, userId: 1 },
-      { signal: undefined }
+      { signal: undefined, requiresAuth: true }
     );
   });
 
-  it('передає completed під час оновлення та викликає DELETE', async () => {
+  it('передає requiresAuth під час оновлення та видалення', async () => {
     const updated: ApiTodo = {
       id: 7,
       todo: 'Read React docs',
@@ -89,8 +106,11 @@ describe('taskRepository', () => {
     expect(putSpy).toHaveBeenCalledWith(
       '/todos/7',
       { todo: 'Read React docs', completed: true },
-      { signal: undefined }
+      { signal: undefined, requiresAuth: true }
     );
-    expect(deleteSpy).toHaveBeenCalledWith('/todos/7', { signal: undefined });
+    expect(deleteSpy).toHaveBeenCalledWith('/todos/7', {
+      signal: undefined,
+      requiresAuth: true,
+    });
   });
 });
