@@ -1,35 +1,41 @@
-import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
-import { MapPin, Users, ArrowRight } from "lucide-react";
-import { Badge, Card, CardBody } from "../../components";
-import { formatNumber } from "../../shared/lib/formatters";
-import type { Destination } from "./types";
+import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, MapPin, Users } from 'lucide-react';
+import { Badge, Card, CardBody } from '../../components';
+import { formatNumber } from '../../shared/lib/formatters';
+import type { Destination } from './types';
 
 interface DestinationCardProps {
   destination: Destination;
   onPrefetch?: (code: string) => void;
   actionSlot?: ReactNode;
+  layout?: 'grid' | 'list';
 }
 
 export function DestinationCard({
   destination,
   onPrefetch,
   actionSlot,
+  layout = 'grid',
 }: DestinationCardProps) {
   const handlePrefetch = () => {
     onPrefetch?.(destination.id);
   };
+
+  const isList = layout === 'list';
 
   return (
     <Card
       hoverable
       onMouseEnter={handlePrefetch}
       onFocus={handlePrefetch}
-      className="flex flex-col overflow-hidden"
+      className={`flex overflow-hidden ${isList ? 'flex-col sm:flex-row' : 'flex-col'}`}
     >
       <Link
         to={`/destinations/${destination.id}`}
-        className="relative block aspect-16/10 w-full overflow-hidden bg-slate-100 dark:bg-slate-800"
+        className={`relative block overflow-hidden bg-slate-100 dark:bg-slate-800 ${
+          isList ? 'aspect-16/10 w-full shrink-0 sm:aspect-auto sm:w-56' : 'aspect-16/10 w-full'
+        }`}
       >
         {destination.flagUrl ? (
           <img
