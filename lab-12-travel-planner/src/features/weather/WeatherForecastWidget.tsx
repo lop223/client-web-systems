@@ -14,7 +14,7 @@ import { formatShortWeekday } from '../../shared/lib/formatters';
 import type { Coordinates } from '../destinations/types';
 import type { WeatherConditionKind } from './types';
 import { useWeatherForecastQuery } from './useWeatherForecastQuery';
-import { getWeatherMeta } from './WeatherCodes';
+import { getWeatherMeta } from './weatherCodes';
 
 interface WeatherForecastWidgetProps {
   destinationId: string;
