@@ -1,12 +1,15 @@
-import { ApiError, httpRequest } from '../../shared/api/httpClient';
-import { mapCountryDtoToDestination } from './destinationMapper';
-import type { CountryApiDto, Destination } from './types';
+import { ApiError, httpRequest } from "../../shared/api/httpClient";
+import { mapCountryDtoToDestination } from "./destinationMapper";
+import type { CountryApiDto, Destination } from "./types";
 
-const BASE_URL = 'https://countries.dev';
+const BASE_URL = "https://countries.dev";
 
 export const destinationRepository = {
   async getAll(): Promise<Destination[]> {
     const dtos = await httpRequest<CountryApiDto[]>(`${BASE_URL}/countries`);
+    if (!Array.isArray(dtos)) {
+      throw new ApiError(500, "Очікувався список країн від API");
+    }
     return dtos
       .filter((dto) => Boolean(dto.alpha3Code && dto.name))
       .map(mapCountryDtoToDestination);
@@ -15,7 +18,7 @@ export const destinationRepository = {
   async getByCode(code: string): Promise<Destination> {
     const normalized = code.trim().toUpperCase();
     if (!normalized) {
-      throw new ApiError(400, 'Код країни не вказано');
+      throw new ApiError(400, "Код країни не вказано");
     }
 
     const raw = await httpRequest<CountryApiDto | CountryApiDto[]>(

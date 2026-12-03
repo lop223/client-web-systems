@@ -10,11 +10,12 @@ export class ApiError extends Error {
   }
 }
 
-export const httpRequest = async <T>(
+export async function httpRequest<T>(
   url: string,
   options?: RequestInit,
-): Promise<T> => {
+): Promise<T> {
   let response: Response;
+
   try {
     response = await fetch(url, {
       ...options,
@@ -24,16 +25,21 @@ export const httpRequest = async <T>(
       },
     });
   } catch (error) {
-    throw new ApiError(0, "Помилка мережі. Перевірте з'єднання.", error);
+    throw new ApiError(
+      0,
+      "Помилка мережі. Перевірте інтернет-з’єднання.",
+      error,
+    );
   }
 
+  const rawText = await response.text();
   let payload: unknown = null;
-  const contentType = response.headers.get("content-type") ?? "";
-  if (contentType.includes("application-json")) {
+
+  if (rawText) {
     try {
-      payload = response.json();
+      payload = JSON.parse(rawText) as unknown;
     } catch {
-      payload = null;
+      payload = rawText;
     }
   }
 
@@ -44,10 +50,20 @@ export const httpRequest = async <T>(
       "message" in payload &&
       typeof (payload as { message: unknown }).message === "string"
         ? (payload as { message: string }).message
-        : `HTTP помилка ${response.status}`;
+        : typeof payload === "string" && payload.trim()
+          ? payload
+          : `HTTP помилка ${response.status}`;
 
     throw new ApiError(response.status, serverMessage, payload);
   }
 
+  if (payload === null || typeof payload === "string") {
+    throw new ApiError(
+      response.status,
+      "Сервер повернув некоректний формат даних",
+      payload,
+    );
+  }
+
   return payload as T;
-};
+}
