@@ -1,4 +1,4 @@
-export type ActivityCategories =
+export type ActivityCategory =
   | "transport"
   | "hotel"
   | "excursion"
@@ -10,7 +10,7 @@ export interface Activity {
   tripId: string;
   dayNumber: number;
   title: string;
-  category: ActivityCategories;
+  category: ActivityCategory;
   cost: number;
   isCompleted: boolean;
 }
@@ -48,6 +48,14 @@ export interface UpdateTripInput {
 export interface CreateActivityInput {
   dayNumber: number;
   title: string;
-  category: ActivityCategories;
+  category: ActivityCategory;
   cost: number;
 }
+
+export const activityCategoryLabels: Record<ActivityCategory, string> = {
+  transport: "Транспорт",
+  hotel: "Житло",
+  excursion: "Екскурсія",
+  food: "Харчування",
+  other: "Інше",
+};

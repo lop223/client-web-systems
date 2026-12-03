@@ -54,3 +54,38 @@ export const updateTripSchema = z
   );
 
 export type UpdateTripFormValues = z.infer<typeof updateTripSchema>;
+
+export const ACTIVITY_CATEGORIES = [
+  "transport",
+  "hotel",
+  "excursion",
+  "food",
+  "other",
+] as const;
+
+export function getCreateActivitySchema(maxDays: number) {
+  return z.object({
+    title: z
+      .string()
+      .trim()
+      .min(2, "Назва має містити щонайменше 2 символи")
+      .max(100, "Максимум 100 символів"),
+    dayNumber: z
+      .number()
+      .refine((val) => Number.isInteger(val), "Оберіть коректний день")
+      .refine(
+        (val) => val >= 1 && val <= maxDays,
+        `День має бути від 1 до ${maxDays}`,
+      ),
+    category: z.enum(ACTIVITY_CATEGORIES),
+    cost: z
+      .number()
+      .refine((val) => Number.isFinite(val), "Введіть вартість числом")
+      .refine((val) => val >= 0, "Вартість не може бути від’ємною")
+      .refine((val) => val <= 500_000, "Максимальна вартість — 500 000"),
+  });
+}
+
+export type CreateActivityFormValues = z.infer<
+  ReturnType<typeof getCreateActivitySchema>
+>;
