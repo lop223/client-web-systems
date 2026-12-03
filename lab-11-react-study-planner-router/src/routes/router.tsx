@@ -7,7 +7,7 @@ import {
 import { hasActiveSession } from '../auth/authStorage';
 import AppLayout from '../layouts/AppLayout';
 import LoginPage from '../pages/LoginPage';
-import NotFoundPage from '../pages/NotFoundpage';
+import NotFoundPage from '../pages/NotFoundPage';
 import ProfilePage from '../pages/ProfilePage';
 import TaskDetailsPage from '../pages/TaskDetailsPage';
 import TasksPage from '../pages/TasksPage';

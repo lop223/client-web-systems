@@ -38,26 +38,35 @@ const TaskFormDialog = ({ open, mode, task, onClose, onSubmit }: TaskFormDialogP
       return;
     }
 
-    previousFocusedElementRef.current =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (!previousFocusedElementRef.current) {
+      previousFocusedElementRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    }
 
     reset({
       title: mode === 'edit' && task ? task.title : '',
       description: mode === 'edit' && task ? task.description : '',
       category: mode === 'edit' && task ? task.category : '',
-      priority: mode === 'edit' && task ? task.priority : 'medium',
+      priority: mode === 'edit' && task && task.priority !== 'all' ? task.priority : 'medium',
     });
 
     const focusTimer = window.setTimeout(() => {
-      setSubmitError(null);
       titleInputRef.current?.focus();
     }, 0);
 
     return () => {
       window.clearTimeout(focusTimer);
-      previousFocusedElementRef.current?.focus();
     };
   }, [open, mode, task, reset]);
+
+  useEffect(() => {
+    if (open) {
+      return;
+    }
+
+    previousFocusedElementRef.current?.focus();
+    previousFocusedElementRef.current = null;
+  }, [open]);
 
   useEffect(() => {
     if (!open) {
@@ -97,6 +106,11 @@ const TaskFormDialog = ({ open, mode, task, onClose, onSubmit }: TaskFormDialogP
     }
   };
 
+  const closeDialog = () => {
+    setSubmitError(null);
+    onClose();
+  };
+
   const dialogTitle = mode === 'edit' ? 'Редагувати завдання' : 'Додати нове завдання';
   const submitLabel =
     mode === 'edit'
@@ -112,7 +126,7 @@ const TaskFormDialog = ({ open, mode, task, onClose, onSubmit }: TaskFormDialogP
       className="task-dialog-backdrop"
       onClick={() => {
         if (!isSubmitting) {
-          onClose();
+          closeDialog();
         }
       }}
     >
@@ -129,10 +143,10 @@ const TaskFormDialog = ({ open, mode, task, onClose, onSubmit }: TaskFormDialogP
           </h2>
           <button
             type="button"
-            onClick={onClose}
             disabled={isSubmitting}
             aria-label="Закрити діалог"
             className="task-dialog__close"
+            onClick={closeDialog}
           >
             ✕
           </button>
@@ -210,7 +224,7 @@ const TaskFormDialog = ({ open, mode, task, onClose, onSubmit }: TaskFormDialogP
           <div className="task-dialog__actions">
             <button
               type="button"
-              onClick={onClose}
+              onClick={closeDialog}
               disabled={isSubmitting}
               className="task-dialog__button task-dialog__button--cancel"
             >

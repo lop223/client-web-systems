@@ -94,7 +94,6 @@ export const taskRepository: TaskRepository = {
 
     return toTask(response, {
       ...task,
-      // Client-owned metadata: автор і час створення формуються на клієнті
       createdBy: task.createdBy ?? currentUser?.username ?? `User #${DEFAULT_USER_ID}`,
       createdAt: task.createdAt ?? new Date().toISOString(),
     });

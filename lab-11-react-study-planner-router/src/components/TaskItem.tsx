@@ -9,10 +9,11 @@ interface TaskItemProps {
 }
 
 const TaskItem = ({ task, onToggle, onDelete, onSelect }: TaskItemProps) => {
-  const priorityLabels = {
+  const priorityLabels: Record<Task['priority'], string> = {
     low: 'Низький',
     medium: 'Середній',
     high: 'Високий',
+    all: 'Всі',
   };
 
   return (
