@@ -20,7 +20,7 @@ const fieldClass =
 const activityCategoryLabels = {
   excursion: "Екскурсія",
   transport: "Транспорт",
-  accommodation: "Проживання",
+  hotel: "Проживання",
   food: "Харчування",
 } as const;
 
