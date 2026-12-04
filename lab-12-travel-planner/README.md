@@ -13,7 +13,7 @@
 5. **Конструктор маршруту (`/trips/:tripId`):** редагування параметрів поїздки, додавання активностей по днях (Форма №2 з Zod-валідацією), автоматичний перерахунок витрат, **Optimistic Updates** для відмітки виконання й видалення активностей, а також віджет погоди для локації.
 
 ## Посилання на deployed version
-- **Live Demo:** `https://your-travel-planner.vercel.app`
+- **Live Demo:** `https://client-web-systems-zhgf.vercel.app/destinations`
 
 ## Технологічний стек
 - **Core:** React 19, TypeScript, Vite
